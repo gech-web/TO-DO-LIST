@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow · productivity dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-icon">✓</span>
+        <h1>TaskFlow</h1>
+      </div>
+      <p class="subtitle">Stay organized. Get things done.</p>
+    </header>
+
+    <!-- Dashboard Stats -->
+    <section class="stats-grid" aria-label="Task statistics">
+      <div class="stat-card total-card">
+        <span class="stat-label">Total tasks</span>
+        <span id="totalTasks" class="stat-value">0</span>
+      </div>
+      <div class="stat-card completed-card">
+        <span class="stat-label">Completed</span>
+        <span id="completedTasks" class="stat-value">0</span>
+      </div>
+      <div class="stat-card pending-card">
+        <span class="stat-label">Pending</span>
+        <span id="pendingTasks" class="stat-value">0</span>
+      </div>
+      <div class="stat-card progress-card">
+        <span class="stat-label">Completion</span>
+        <span id="completionPercent" class="stat-value">0%</span>
+        <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+      </div>
+    </section>
+
+    <!-- Add Task Form -->
+    <section class="add-task-section">
+      <form id="addTaskForm" class="add-task-form" autocomplete="off">
+        <div class="input-row">
+          <input type="text" id="taskInput" placeholder="What needs to be done?" aria-label="New task description" required maxlength="120">
+          <select id="prioritySelect" aria-label="Task priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+          <input type="date" id="dueDateInput" aria-label="Due date">
+          <button type="submit" class="btn-add">Add task</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Search & Filter Bar -->
+    <section class="toolbar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search tasks…" aria-label="Search tasks">
+      </div>
+      <div class="filter-tabs" role="tablist" aria-label="Filter tasks">
+        <button class="filter-btn active" data-filter="all" role="tab">All</button>
+        <button class="filter-btn" data-filter="pending" role="tab">Pending</button>
+        <button class="filter-btn" data-filter="completed" role="tab">Completed</button>
+        <button class="filter-btn" data-filter="high" role="tab">High priority</button>
+      </div>
+      <button id="clearCompletedBtn" class="btn-clear" title="Delete all completed tasks">🗑 Clear completed</button>
+    </section>
+
+    <!-- Task List -->
+    <section class="task-list-section">
+      <ul id="taskList" class="task-list"></ul>
+      <div id="emptyState" class="empty-state hidden">
+        <span class="empty-icon">📋</span>
+        <p>No tasks here. Add one above!</p>
+      </div>
+    </section>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal-overlay hidden" aria-hidden="true">
+      <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <h2 id="modalTitle">Edit task</h2>
+        <form id="editForm">
+          <label for="editTaskInput">Task</label>
+          <input type="text" id="editTaskInput" required maxlength="120">
+          <label for="editPriority">Priority</label>
+          <select id="editPriority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+          <label for="editDueDate">Due date</label>
+          <input type="date" id="editDueDate">
+          <div class="modal-actions">
+            <button type="button" id="cancelEditBtn" class="btn-secondary">Cancel</button>
+            <button type="submit" class="btn-primary">Save changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="./JavaScript/script.js"></script>
+</body>
+</html>
